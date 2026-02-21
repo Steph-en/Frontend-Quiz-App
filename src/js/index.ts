@@ -134,15 +134,15 @@ QuizData().then((quizData) => {
 function getLessonIconColor(lesson: string) {
     switch (lesson) {
         case "html":
-            return "#FFF1E9"; // Example color for HTML lessons
+            return "#FFF1E9";
         case "css":
-            return "#E0FDEF"; // Example color for CSS lessons
+            return "#E0FDEF";
         case "javascript":
-            return "#EBF0FF"; // Example color for JavaScript lessons
+            return "#EBF0FF";
         case "accessibility":
-            return "#F6E7FF"; // Example color for Accessibility lessons
+            return "#F6E7FF";
         default:
-            return "#CCCCCC"; // Default color for other lessons
+            return "#CCCCCC";
     }
 }
 
@@ -175,7 +175,7 @@ QuizData().then((quizData) => {
     console.error("Error fetching quiz data:");
 });
 
-// qtn, optn, qNum && pBar
+// quetion, option, questionNumber && progress Bar
 const Question = document.getElementById("question");
 const optionsContainer = document.querySelector('.options');
 const options = document.querySelectorAll(".question-content");
@@ -192,7 +192,7 @@ function displayQuestion(quizData: Quiz, index: number) {
 
         const questionAns = quizData.questions[index].answer
         const filteredOptions = quizData.questions[index].options;
-        
+
         const QuestionNumber = document.getElementById('question-num')
         QuizData().then((quizData) => {
             if (QuestionNumber && quizData.questions.length > 0) {
@@ -206,7 +206,6 @@ function displayQuestion(quizData: Quiz, index: number) {
             } else {
                 console.error("Element with ID 'question-num' not found");
             }
-
 
             if (QuestionNumber && quizData.questions.length > 0) {
                 const totalQuestions = quizData.questions.length;
@@ -341,7 +340,7 @@ function toggleSubmitButtonVisibility() {
     } else if (submitButton && nextQuestion) {
         submitButton.style.display = "block";
         nextQuestion.style.display = "none";
-    } else {    
+    } else {
         console.error("Submit button or Next Question button not found.");
     }
 }
@@ -352,7 +351,7 @@ function hideErrorMessage() {
     if (ErrorElement) {
         ErrorElement.style.display = "none"; // Hide the error message
     } else {
-        // console.error("Error element not found.");
+        console.error("Error element not found.");
     }
 }
 
@@ -361,10 +360,10 @@ function updateScore() {
     const selectedOptionElement = optionsContainer?.querySelector('.question-content.select');
     const currentQuestion = filteredCategoryQuestions.questions[currentQuestionIndex];
     const correctAnswer = currentQuestion.answer;
-    
+
     if (selectedOptionElement) {
         const selectedOptionText = selectedOptionElement.querySelector('.question-options')?.textContent || "";
-        
+
         // If the selected option is correct, increment the score
         if (selectedOptionText === correctAnswer) {
             score++;
@@ -377,7 +376,6 @@ function updateScore() {
         scoreElement.innerHTML = score.toString();
     }
 }
-
 
 // Function to reset the score
 function resetScore() {
@@ -402,7 +400,6 @@ resetButton?.addEventListener("click", () => {
 
     window.location.href = "index.html";
 });
-
 
 function escapeHtml(html: string): string {
     return html.replace(/</g, '&lt;').replace(/>/g, '&gt;');
